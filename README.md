@@ -1,6 +1,6 @@
 # Phantom 3D kit
 
-Turn a few AI pictures into a 3D robot you can pose, fly and take apart. This is everything we used to build Phantom, with a guide so you can do it with your own design.
+Turn a few AI pictures and a short video into a 3D robot you can pose, fly and take apart. This is everything we used to build Phantom, with a guide so you can do it with your own design.
 
 ![Phantom, the finished 3D model, seen from the front and back](phantom/renders/three-quarter.png)
 
@@ -11,8 +11,8 @@ Turn a few AI pictures into a 3D robot you can pose, fly and take apart. This is
 ## How it works
 1. **Make the pictures** in the Gemini app with Nano Banana 3: front, back, side and a blueprint, plus a turntable video.
 2. **Write down the facts**: heights, colors, parts, and where the pictures disagree.
-3. **Send the first message** to an AI coding agent. We used Claude Code with Claude Opus 5.6.
-4. **The agent builds the shape as code** with Sculta, then lays renders over your pictures and fixes the differences.
+3. **Send it all in one message** to an AI coding agent, and ask for a written plan first. We used Claude Code with Claude Opus 5.6.
+4. **The agent traces the shapes** from your pictures and builds them as code with Sculta, then lays renders over your pictures and fixes the differences.
 5. **Blender adds textures, a skeleton and animations.** The agent runs it, you never open it.
 6. **Teardown makes the take-apart page** and the video.
 
@@ -22,7 +22,7 @@ Phantom has 726 parts and six animations. Its outline overlaps the front picture
 | Folder | What it is |
 |---|---|
 | `start-here.html` | The guide |
-| `prompts/` | The message that built Phantom, and a fill-in template for your design |
+| `prompts/` | The prompt we wrote for Phantom, and a fill-in template for your design |
 | `references/` | The pictures and clip we started from |
 | `phantom/phantom.glb` | The finished model |
 | `phantom/renders/` | Pictures of the finished model |

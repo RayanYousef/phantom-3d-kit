@@ -1,6 +1,6 @@
 # The prompt that built Phantom
 
-This is the first message we sent, with our folder names taken out. Fill in the two <...> places. The heights and colors are for Phantom only, so use `template-prompt.md` for your own design.
+This is a tidied copy of the prompt we wrote for Phantom. We changed the robot's name, took out our folder names, and removed a part about making extra side pictures, which did not work out. The agent first turned the prompt into a written plan, and then we told it to carry out the plan. Fill in the two <...> places. The heights and colors are for Phantom only, so use `template-prompt.md` for your own design.
 
 ```text
 You are a senior hard-surface 3D artist and technical rigger. Build a complete, rigged 3D humanoid Gundam mecha ("Phantom") that matches the reference files as closely as possible. Accuracy to the references matters more than speed. Do not invent a generic mecha.

@@ -57,11 +57,14 @@ Give every plate real thickness and a small bevel. Model large gaps, vents and s
 | <NAME> | <#RRGGBB> | <0-1> | <0-1> | <PARTS> |
 
 ### 5. Work order, with two approval stops
-1. Blockout from simple shapes. Run the check for front, back and side, and fix the proportions before adding detail.
-2. Finish the head and chest. Show them beside the same crops of A. STOP and wait for my approval.
-3. Finish the rest, one group at a time, with the check after each group.
-4. Show the full model from the front, back, side and three-quarter view beside the references. STOP and wait for my approval.
-5. Textures, rig, test poses, animations and exports.
+Before you build anything, write a plan with a check for every step, and show it to me.
+1. Line up one camera with each picture. Trace the outline of each part as points on pictures A and B, and place the points in 3D through those cameras.
+2. Blockout from simple shapes. Run the check for front, back and side, and fix the proportions before adding detail.
+3. Finish the head and chest. Show them beside the same crops of A. STOP and wait for my approval.
+4. Finish the rest, one group at a time, with the check after each group.
+5. Show the full model from the front, back, side and three-quarter view beside the references. STOP and wait for my approval.
+6. Textures, rig, test poses, animations and exports.
+7. Ask a new agent that did not build the model to review it, and fix what it finds.
 
 ### 6. How to check the match
 - Render with a long lens and line the camera up with the reference picture, at the same image size.
