@@ -1,0 +1,12 @@
+{
+  "front": {
+    "fov": 15.332,
+    "distance": 8,
+    "height": 0.934
+  },
+  "back": {
+    "fov": 5.0107,
+    "distance": 25,
+    "height": 0.937
+  }
+}

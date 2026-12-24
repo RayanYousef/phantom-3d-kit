@@ -1,0 +1,14 @@
+# Big files: the .fbx and .blend are on the Releases page
+*.blend
+*.blend1
+*.fbx
+*.mp4
+!references/turntable.mp4
+
+# Made by the scripts
+teardown-kit/
+work/
+phantom/teardown/out/
+phantom/teardown/shared/*.glb
+__pycache__/
+.pytest_cache/

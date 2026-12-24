@@ -1,0 +1,102 @@
+[
+ {
+  "a": "^spine$|^waist_|^torso_body$|^abdomen_low$",
+  "b": "^spine$|^waist_|^low_(chest|side)|^torso_body$|^abdomen_|^belt$|^crotch_(top|side)$|^pelvis$",
+  "reason": "The waist is a stack of nested rings: each one turns inside the next."
+ },
+ {
+  "a": "^neck$",
+  "b": "^face_core$|^helmet(_rim)?$|^torso_body$",
+  "reason": "The neck post sits in sockets in the head and the chest."
+ },
+ {
+  "a": "^shoulder_ball_[LR]$|^shoulder_axle_[LR]$",
+  "b": "^armpit|^chest_back_[LR]$|^torso_body$|^shoulder_(armor|rear|under|axle|ball)_[LR]$|^upper_arm",
+  "reason": "Shoulder ball and axle turn inside their socket."
+ },
+ {
+  "a": "^upper_arm(_in|_out|_plate)?_[LR]$",
+  "b": "^shoulder_(rear|under|fin|back\\d|armor)_[LR]$|^armpit",
+  "reason": "The top of the arm swings inside the hollow shoulder armor."
+ },
+ {
+  "a": "^armpit",
+  "b": "^shoulder_(armor|rear|under)_[LR]$",
+  "reason": "The armpit filler tucks under the shoulder armor."
+ },
+ {
+  "a": "^elbow_",
+  "b": "^forearm|^shield_[LR]$|^elbow_",
+  "reason": "Elbow links and rollers turn between the forearm plates."
+ },
+ {
+  "a": "^forearm_(in|edge|out)?_?[LR]$|^forearm_[LR]$",
+  "b": "^upper_arm(_in|_out)?_[LR]$",
+  "reason": "The forearm guards slide past the end of the upper arm when the elbow bends."
+ },
+ {
+  "a": "^wrist_[LR]$",
+  "b": "^cuff_[LR]$|^shield_[LR]$",
+  "reason": "The wrist sits inside the cuff."
+ },
+ {
+  "a": "^thumb_(1|pin1)_[LR]$",
+  "b": "^cuff_[LR]$|^wrist_[LR]$",
+  "reason": "The base of the thumb rests against the wrist, in the opening of the cuff."
+ },
+ {
+  "a": "^(hand_|thumb|index|middle|ring|little)",
+  "b": "^(hand_|thumb|index|middle|ring|little)",
+  "reason": "Finger joints turn in their knuckles, and a closed fist presses fingers on the palm."
+ },
+ {
+  "a": "^hip_|^pelvis$",
+  "b": "^hip_|^thigh_[LR]$",
+  "reason": "The hip ball turns inside the thigh."
+ },
+ {
+  "a": "^crotch_main$",
+  "b": "^thigh_[LR]$",
+  "reason": "The thigh brushes the center block at the end of a deep bend."
+ },
+ {
+  "a": "^shin_core|^knee_(axle|core|disc|roll|rear|piston|guard|cap|side)|^calf_upper_[LR]$",
+  "b": "^shin_core|^knee_(axle|core|disc|roll|rear|piston|guard|cap|side)|^thigh_[LR]$|^calf_upper_[LR]$",
+  "reason": "Knee discs, rollers and the rear piston turn inside the knee."
+ },
+ {
+  "a": "^ankle|^heel_[LR]$|^foot_core_[LR]$",
+  "b": "^cuff_|^lower_shin_[LR]$|^toe(_collar)?_[LR]$",
+  "reason": "The ankle ball and heel turn inside the ankle cuff."
+ },
+ {
+  "a": "^toe_collar_[LR]$",
+  "b": "^cuff_front_[LR]$",
+  "reason": "The toe collar tucks under the ankle cuff."
+ },
+ {
+  "a": "^belt$|^crotch_rear$|^pelvis$",
+  "b": "^skirt_",
+  "reason": "Each skirt hangs from the belt on a hinge."
+ },
+ {
+  "a": "^pack_",
+  "b": "^chest_back_[LR]$|^torso_body$|^wing_arm",
+  "reason": "The backpack is mounted on the chest and holds the wing arms."
+ },
+ {
+  "a": "^wing_arm",
+  "b": "^chest_back_[LR]$|^torso_body$",
+  "reason": "The wing arm turns in its slot in the back armor."
+ },
+ {
+  "a": "^hinge_|^wing_link|^wing_arm",
+  "b": "^outer_|^rib|^side_blade|^upper_|^inner_",
+  "reason": "Wing blades are seated on the hinge."
+ },
+ {
+  "a": "^side_blade_[LR]$",
+  "b": "^outer_(blade|navy_rear|mid_rear)_[LR]$",
+  "reason": "The side blade slides between the two skins of the outer blade."
+ }
+]
