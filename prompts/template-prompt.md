@@ -1,92 +1,115 @@
-# Template: build your own model
+# Template: build your own 3D model
 
-Copy the block below, fill in every <...>, delete what you don't need, and send it as the first message. Put your pictures in a `references` folder first. You can make them in the Gemini app with Nano Banana 3, as we did. The messages for that are in `start-here.html`, under "Making the pictures".
+Prepare your pictures, fill in three lines and send one message. Opus 5.6 shows you a plan. Reply "start", and it works end to end until the model is finished.
 
-The parts that matter most are the reference order, the table of heights and the check in section 6. They stop the AI from building "something similar".
+We wrote this template after Phantom was finished, based on the workflow that built it.
+
+## What you need to provide
+
+| Required | What to do | Where to get it |
+|---|---|---|
+| Tools | Let Opus install them once | [The setup message in the guide](https://rayanyousef.github.io/phantom-3d-kit/start-here.html#before) |
+| Front picture | Save it as `front.jpeg` | [The picture messages in the guide](https://rayanyousef.github.io/phantom-3d-kit/start-here.html#s1), for the Gemini app |
+| Back picture | Save it as `back.jpeg` | Same place. Attach your front picture |
+| Side picture **or** turning video | Save it as `side.jpeg` or `turntable.mp4`. Both together are better | Same place |
+| Three lines of text | What it is, its name and your project folder | You write them in the template |
+
+| Optional | What to do | If you leave it out |
+|---|---|---|
+| Parts drawing | Save it as `blueprint.jpeg` | Opus decides how the parts separate |
+| Height | Change the line in the template | Opus chooses it |
+| Animations | Change the line in the template | Opus chooses them |
+| Special wishes | Change the line in the template | Opus follows the pictures |
+
+Pictures can also be `.png` or `.jpg`. Put them and the video in a folder named `references`, inside your project folder. Opus works out the proportions, colors, materials, parts and skeleton from them.
+
+## What to do
+
+1. Copy the template and replace the three `[ ]` at the top. The guide has [the same template with boxes to fill in](https://rayanyousef.github.io/phantom-3d-kit/start-here.html#s2).
+2. Send it to Opus 5.6, in an app that can run commands and open files on your computer.
+3. Read the plan. Answer any questions, then reply "start".
+
+## The template
 
 ```text
-You are a senior 3D artist and technical rigger. Build a complete, rigged 3D <ROBOT / CHARACTER / VEHICLE> called "<NAME>" that matches the reference files as closely as possible. Accuracy to the references matters more than speed. Do not invent a generic design.
+Build a complete, textured and rigged 3D model of my design from my pictures.
 
-Project folder: <YOUR FOLDER>
+MY DESIGN
+What it is: [YOUR DESIGN, FOR EXAMPLE "a knight in silver armor"]
+Name: [NAME]
+Project folder: [YOUR PROJECT FOLDER]
 
-### 1. References and which one wins
-Open and study every reference before you model anything.
-- A. references/front.jpeg - front view. The main authority for proportions, outline, front details and colors.
-- B. references/back.jpeg - back view. The authority for every rear detail.
-- C. references/side.jpeg - side view. The authority for depth and profile.
-- D. references/turntable.mp4 - turntable video. Use it for the angles between A, B and C. Extract frames with ffmpeg.
-- E. references/blueprint.jpeg - exploded view. The authority for how the parts separate. Never take proportions from it.
+OPTIONAL (change these lines only if you want to)
+Height: you decide
+Animations: you decide
+Special wishes: none
 
-Known problems in the references:
-- <LIST EVERYTHING THAT DOES NOT MATCH BETWEEN THE PICTURES, AND WHICH ONE TO FOLLOW>
-- Things that are different on the left and right: <LIST, OR "none, build one side and mirror it">
+The goal: at least a 95% match with the design. Section 5 says how to measure it. Do not invent a generic design. If a special wish differs from the steps below, follow the wish.
 
-If references conflict in a way not covered here, use the order A, B, C, D, E, and note the decision.
-Before you start, list any other conflicts you find.
+### 1. Read my files
+Open every file in the "references" folder before you plan. These are the possible files and what each one decides. Pictures can also be .png or .jpg:
+- front.jpeg: proportions, outline, front details and colors
+- back.jpeg: all rear details
+- side.jpeg: depth and side details
+- turntable.mp4: the angles between the pictures, and the depth if there is no side picture. Extract the frames with ffmpeg.
+- blueprint.jpeg: how the parts separate. Never take proportions from it.
+If two files disagree, follow the one that is higher in this list.
 
-### 2. Tools
-- Sculta builds the hard-surface geometry. Read its skill first and keep strict mode on.
-- Blender 5.0 at <PATH TO BLENDER>, always run with --background and a Python script. Use it for soft shapes, UVs, textures, the rig, and the .blend and .fbx exports. Never ask me to open it.
+### 2. Write the plan, then wait once
+Work these out yourself from the files, and put them in the plan:
+- where the files disagree, and which one you follow
+- the height of each main body part, as a fraction of the total height
+- the named parts, in groups
+- the materials and their colors, sampled from the front picture
+- what is different on the left and the right
+- the skeleton, and the animations that fit the design
+- every step, with a check for each one
+Show me the plan. If you need anything from me, ask all your questions now. Do not build anything until I reply "start".
+
+After I reply "start", execute the plan end to end. Do not stop until you reach the goal and everything in section 8 is ready. Make the decisions yourself, and write down every one with its reason, so I can read them when you finish.
+
+### 3. Tools
+- Sculta builds the hard shapes. Read its skill first and keep strict mode on.
+- Blender makes soft shapes, UVs, textures, the skeleton and the exports. Find it on this computer and run it in the background with Python scripts. Never ask me to open it.
 - three.js and Playwright, in teardown-kit/node_modules, render the model for comparison.
 - Keep every script, so the whole model can be rebuilt from them.
 
-### 3. Scale and proportions
-- Work in metres. Total height <HEIGHT> m, from the soles to <THE HIGHEST POINT>.
-- Z-up, facing -Y, origin on the ground between the feet.
-- Heights measured on reference A, as a fraction of total height:
-| Landmark | Fraction |
-|---|---|
-| <HIGHEST POINT> | 1.000 |
-| Eyes | <0.00> |
-| Chin | <0.00> |
-| Shoulders | <0.00> |
-| Waist | <0.00> |
-| Wrist | <0.00> |
-| Knee | <0.00> |
-| Ankle | <0.00> |
-| Soles | 0.000 |
-
-### 4. Parts and materials
-Build separate, named parts in these groups:
-1. <GROUP: WHAT IS IN IT>
-2. <GROUP: WHAT IS IN IT>
-Give every plate real thickness and a small bevel. Model large gaps, vents and straps as real geometry. Put fine lines, grain and scratches in the textures.
-
-| Material | Base color | Metallic | Roughness | Used for |
-|---|---|---|---|---|
-| <NAME> | <#RRGGBB> | <0-1> | <0-1> | <PARTS> |
-
-### 5. Work order, with two approval stops
-Before you build anything, write a plan with a check for every step, and show it to me.
-1. Line up one camera with each picture. Trace the outline of each part as points on pictures A and B, and place the points in 3D through those cameras.
-2. Blockout from simple shapes. Run the check for front, back and side, and fix the proportions before adding detail.
-3. Finish the head and chest. Show them beside the same crops of A. STOP and wait for my approval.
-4. Finish the rest, one group at a time, with the check after each group.
-5. Show the full model from the front, back, side and three-quarter view beside the references. STOP and wait for my approval.
-6. Textures, rig, test poses, animations and exports.
+### 4. Build in this order
+1. Line up one camera with each picture. Trace the outline of each part as points on the front and back pictures, and place the points in 3D through those cameras.
+2. Build a rough model from simple shapes. Check the front, back and side, and fix the proportions before you add detail.
+3. Finish the head and chest, or the most important part if the design has no body. Compare close-ups with the front picture, on the left and the right side, and fix every difference before you go on.
+4. Finish the rest, one group at a time, with the check after each group. Give every plate real thickness and a small bevel. Build large gaps and vents as real shapes. Connect every part to another part, so nothing floats.
+5. Compare the full model with my files from the front, back, side and three-quarter view. Fix what differs before you start the textures.
+6. Make the textures, skeleton, test poses, animations and exports.
 7. Ask a new agent that did not build the model to review it, and fix what it finds.
+8. Make the take-apart page and the video.
 
-### 6. How to check the match
-- Render with a long lens and line the camera up with the reference picture, at the same image size.
-- Overlay the render on the reference and measure the outline overlap (intersection divided by union). Aim for 95% at the front, and 92% at the back and side.
-- A good score is not enough. Compare close crops of every region too. List the differences, fix them and render again.
-- Check that parts without a left or right side are symmetrical, unless the design says otherwise.
-- Look at every render yourself before you say something matches. Report the real scores and what is still wrong.
+### 5. Check the match
+- Render with a long lens, line the camera up with the picture and use the same image size.
+- Lay the render over the picture and measure how much the outlines overlap (intersection divided by union). Reach at least 95% at the front. Reach at least 93% at the back, with the feet left out, because the camera perspective moves them.
+- Compare the side by eye with the side picture or the video frames.
+- A good score is not enough. Compare close-ups of every region, list the differences, fix them and render again.
+- Look at every render yourself before you say something matches.
 
-### 7. Textures
-- Do not paste the pictures onto the model. That looks blurry up close and bakes the lighting in.
-- Compute the textures from the 3D shape instead: vector panel lines, grain, scratches, worn edges and dirt in the gaps.
-- UVs without overlaps, at about 0.4 mm per pixel for a model this size.
+### 6. Textures
+- They must look realistic when I zoom in.
+- Do not paste my pictures onto the model. That looks blurry up close and keeps the light of the picture.
+- Compute the textures from the 3D shape: sharp panel lines, grain, scratches, worn edges and dirt in the gaps. Use only what fits the material.
+- Make UVs without overlaps, at about 0.4 mm per pixel for a model about 1.8 m tall. Scale this with the height.
 
-### 8. Rig and animation
-- A standard humanoid skeleton, plus bones for every moving part: <WINGS, SKIRT PLATES, POUCHES...>
-- Hard parts follow exactly one bone with weight 1.0, so metal never bends. Skin and cloth get smooth weights.
-- Rotation limits on the joints, and hand and foot controls in the .blend.
-- Test poses: neutral, wave, fist, deep knee bend, walking step. Fix clipping by changing the shape or pivot, never by hiding it.
-- Clips at 24 fps: <IDLE, WALK, FLY...>. Check the floor and sudden jumps on EVERY frame, not on samples.
+### 7. Skeleton and animations
+- Use a standard humanoid skeleton if the design has a human body, plus bones for every other moving part.
+- Hard parts follow exactly one bone with weight 1.0, so they never bend. Skin and cloth get smooth weights.
+- Add rotation limits to the joints, and hand and foot controls in the .blend file.
+- Test it in several poses. Fix parts that cut into each other by changing the shape or the joint, never by hiding it.
+- Check the animations for sudden jumps and for feet that go through the floor, on every frame.
 
-### 9. Deliver
-- <name>.glb, <name>.fbx and <name>.blend, textured and rigged
-- All sources in a `source` folder, and comparison pictures in a `renders` folder
-Import the .glb and .fbx into an empty Blender scene again and confirm the height, bones, materials, textures and animations. Report anything that is not perfect.
+### 8. What I want at the end
+- The model as .glb, .fbx and .blend, with textures, skeleton and animations
+- A page where people can take the model apart, made with the Teardown skill by elvarofficial and whaleyxbt (https://github.com/elvarofficial/teardown)
+- A video that shows the model and its components
+- All scripts and your list of decisions in a "source" folder, and the comparison pictures in a "renders" folder
+Import the .glb and .fbx into an empty Blender scene and check the height, bones, materials, textures and animations. Then report the real scores and anything that is not perfect.
 ```
+
+Credit: [Teardown](https://github.com/elvarofficial/teardown) by elvarofficial and whaleyxbt.

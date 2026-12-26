@@ -38,7 +38,7 @@ All at 24 frames per second, in the `.glb`, `.fbx` and `.blend`: `idle` (4 s loo
 
 ## Teardown page and film
 1. `blender/teardown.py` (run in Blender after step 4) splits the final model into 147 solid pieces and writes them, with all counts and limits, to `teardown/shared/`.
-2. `bash source/tools/teardown.sh build phantom-live` builds the page. Copy `teardown/out/dist/phantom-live.html` to `teardown/phantom-teardown.html`, the file to open and share. `node source/tools/live-check.mjs work/live` presses its buttons and checks for errors.
+2. `bash source/tools/teardown.sh build phantom-live` builds the page. Copy `teardown/out/dist/phantom-live.html` to `teardown/phantom-teardown.html`, the file to open and share, then run `python phantom/source/tools/credits.py` from the project folder to add the credits. `node source/tools/live-check.mjs work/live` presses its buttons and checks for errors.
 3. `bash source/tools/teardown.sh build phantom-film`, `teardown.sh score teardown/shared/score.py`, then `film.sh` renders the film (45 s, 1080 x 1350, 60 frames per second) to `videos/`.
 
 The kit is the Teardown skill. Text and timing of the film are in `teardown/shared/film.js` and `teardown/phantom-film/timeline.json`.

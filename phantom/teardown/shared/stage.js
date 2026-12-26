@@ -1,3 +1,5 @@
+// Some lines come from the example scenes of Teardown, https://github.com/elvarofficial/teardown
+// MIT License, copyright (c) 2026 elvarofficial, copyright (c) 2026 whaleyxbt. Full text: licenses/teardown.txt
 // The studio: pale backdrop, soft floor shadow, bright soft boxes with dark gaps so brushed metal has something to reflect.
 // For flight the floor fades out and air streaks run past. frame(state, cam) draws one frame.
 import * as THREE from 'three';

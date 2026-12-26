@@ -10,12 +10,16 @@ Phantom is a fan design in the style of Gundam. Gundam belongs to its owners, an
 
 The pictures and the turntable clip were made in the Gemini app, the pictures with Nano Banana 3.
 
-## Other people's work inside `phantom-teardown.html`
-- [Teardown](https://github.com/elvarofficial/teardown), MIT, copyright (c) 2026 elvarofficial and whaleyxbt
-- [three.js](https://github.com/mrdoob/three.js), MIT, copyright (c) three.js authors
-- [Inter](https://github.com/rsms/inter) and [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) fonts, SIL Open Font License 1.1
+## Other people's work inside this project
+`phantom-teardown.html` contains the work below. Each license text is in the [licenses](licenses) folder.
 
-The MIT permission text for these is the same as in `LICENSE`.
+- [Teardown](https://github.com/elvarofficial/teardown), MIT, copyright (c) 2026 elvarofficial and whaleyxbt: [text](licenses/teardown.txt)
+- [claude-motion](https://github.com/whaleyxbt/claude-motion), MIT, copyright (c) 2026 whaleyxbt. Teardown is built on it: [text](licenses/claude-motion.txt)
+- [three.js](https://github.com/mrdoob/three.js), MIT, copyright (c) 2010-2026 three.js authors: [text](licenses/three-js.txt)
+- [Inter](https://github.com/rsms/inter), SIL Open Font License 1.1, copyright 2016 The Inter Project Authors: [text](licenses/inter.txt)
+- [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono), SIL Open Font License 1.1, copyright 2020 The JetBrains Mono Project Authors: [text](licenses/jetbrains-mono.txt)
+
+`phantom/teardown/shared/stage.js` also contains some lines from Teardown's example scenes, under the same MIT license.
 
 ## Tools used, not included
-[Sculta](https://github.com/wrong-nebula/sculta) (GPL-3.0) and [Blender](https://www.blender.org) (GPL).
+These are credited in the [README](README.md#credits). Their code is not in this project.

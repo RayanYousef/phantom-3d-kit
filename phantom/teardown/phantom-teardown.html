@@ -5020,5 +5020,273 @@ button:focus-visible,input:focus-visible{outline:3px solid #0a86b8!important;out
   <div class="pn tour"><button></button></div><div class="nt"><b></b><span></span></div><div class="pn hl">Drag to turn, scroll to zoom<br>Space pauses, H hides the panels</div>`;let u=d=>a.querySelector(d),l=d=>[...a.querySelectorAll(d)],p=Object.fromEntries(uu.map(d=>[d.id.slice(0,2),d])),c=x4.map(([d,O])=>{let V=document.createElement("div");return V.className="tg",V.innerHTML=`${p[d].name}<em>${p[d].parts}</em>`,a.appendChild(V),{d:V,test:O}}),f=document.createElement("div");f.className="rg",a.appendChild(f);let h=document.createElement("div");h.className="cu",h.innerHTML='<svg viewBox="0 0 24 24" width="28" height="28"><path d="M4 2l15 11.2-6.6.9L9 20.4z" fill="#101317" stroke="#fff" stroke-width="1.6"/></svg>',a.appendChild(h);let g=document.createElement("div");g.className="turn",g.textContent="Turn your phone sideways for the full page",document.body.appendChild(g);let T=u("input"),y=u(".tour button"),m=u(".nt"),S=[{samples:4,ao:!0,shadow:2048,pr:2},{samples:4,ao:!1,shadow:1024,pr:1.5},{samples:2,ao:!1,shadow:512,pr:1}],M=matchMedia("(pointer: coarse)").matches?2:0,x=1,w=()=>{x=Math.min(innerWidth/Xr,innerHeight/os),e.style.transform=`translate(${(innerWidth-Xr*x)/2}px,${(innerHeight-os*x)/2}px) scale(${x})`;let d=innerWidth/x,O=innerHeight/x;i.style.cssText=`left:${(Xr-d)/2}px;top:${(os-O)/2}px;width:${d}px;height:${O}px`,o.resize(d,O,ai((devicePixelRatio||1)*x,.6,S[M].pr))},E=()=>{o.setQuality(S[M]),w()};E(),addEventListener("resize",w);let C=0,b=!1,v=0,P=0,R="whole",I=0,z=0,L=0,B=0,$=0,Z=0,it=null,H=[{id:"stand",t:0,w:1}],j={az:0,el:0,k:1},tt=null,gt=-99,bt=d=>{R=d,I=C,Object.assign(j,{az:0,el:0,k:1}),l("[data-view]").forEach(V=>{V.classList.toggle("on",V.dataset.view===d),V.setAttribute("aria-pressed",V.dataset.view===d)});let O=qf.find(V=>V[0]===d);m.classList.toggle("on",d!=="whole"),d!=="whole"&&(m.children[0].textContent=O[1],m.children[1].textContent=`${O[2]} parts. ${O[3]}`)},kt=d=>{H[H.length-1].id!==d&&H.push({id:d,t:0,w:0}),l("[data-move]").forEach(O=>{O.classList.toggle("on",O.dataset.move===d),O.setAttribute("aria-pressed",O.dataset.move===d)}),d!=="stand"&&(P=0,d.startsWith("fl")&&R!=="whole"&&bt("whole"))},Ht=d=>{P=d,d>.01&&H[H.length-1].id!=="stand"&&kt("stand")},vt={on:!0,t0:0,i:0,slide:null},N={x:800,y:560,fx:800,fy:560,tx:800,ty:560,t0:0,t1:1,press:-9},J=(d,O=.5)=>{let V=d.getBoundingClientRect(),X=e.getBoundingClientRect();return[(V.left+V.width*O-X.left)/x,(V.top+V.height/2-X.top)/x]},ft=d=>d[0]==="slide"?J(T,.04+.92*v):J(u(d[0]==="view"?`[data-view="${d[1]}"]`:`[data-move="${d[1]}"]`)),Ot=(d,O,V)=>Object.assign(N,{fx:N.x,fy:N.y,tx:d[0],ty:d[1],t0:O,t1:O+V}),dt=()=>{Object.assign(vt,{on:!0,t0:C,i:0,slide:null}),b=!1,Ht(0)},Rt=()=>{gt=C,vt.on&&(vt.on=!1,vt.slide=null,P=v)},me=()=>{let d=C-vt.t0;if(d>_4){dt();return}let O=T4[vt.i];if(O&&O[0]>0&&!O.aimed&&d>O[0]-.75&&(O.aimed=vt.t0,Ot(ft(O[1]),C,.65)),O&&d>=O[0]){for(let V of O.slice(1))V[0]==="view"?bt(V[1]):V[0]==="move"?kt(V[1]):vt.slide={from:v,to:V[1],t0:C,d:V[2]};O[0]>0&&(N.press=C),delete O.aimed,vt.i++}if(vt.slide){let V=Ai(0,1,(C-vt.slide.t0)/vt.slide.d);Ht(vt.slide.from+(vt.slide.to-vt.slide.from)*V),v=P;let X=J(T,.04+.92*v);Object.assign(N,{x:X[0],y:X[1],fx:X[0],fy:X[1],tx:X[0],ty:X[1]}),V>=1&&(vt.slide=null)}else{let V=hp((C-N.t0)/(N.t1-N.t0));N.x=N.fx+(N.tx-N.fx)*V,N.y=N.fy+(N.ty-N.fy)*V}};a.addEventListener("click",d=>{let O=d.target.closest("button");if(O){if(O===y){gt=C,vt.on?Rt():dt();return}Rt(),O.dataset.view&&bt(O.dataset.view),O.dataset.move&&kt(O.dataset.move)}}),T.addEventListener("input",()=>{Rt(),Ht(T.value/100)}),T.addEventListener("pointerdown",Rt);let qt=null,Ut=new Map,Qt=0;i.addEventListener("pointerdown",d=>{Rt(),Ut.set(d.pointerId,d),qt={x:d.clientX,y:d.clientY},i.setPointerCapture(d.pointerId),i.classList.add("drag"),Qt=0}),i.addEventListener("pointermove",d=>{if(Ut.has(d.pointerId)){if(Ut.set(d.pointerId,d),gt=C,Ut.size===2){let[O,V]=[...Ut.values()],X=Math.hypot(O.clientX-V.clientX,O.clientY-V.clientY);Qt&&(j.k=ai(j.k*Qt/X,.3,2.2)),Qt=X;return}j.az-=(d.clientX-qt.x)/x*.32,j.el=ai(j.el+(d.clientY-qt.y)/x*.2,-25,70),qt={x:d.clientX,y:d.clientY}}});let Ft=d=>{Ut.delete(d.pointerId),Qt=0,Ut.size||i.classList.remove("drag")};i.addEventListener("pointerup",Ft),i.addEventListener("pointercancel",Ft),i.addEventListener("wheel",d=>{d.preventDefault(),Rt(),j.k=ai(j.k*Math.exp(d.deltaY*.0011),.3,2.2)},{passive:!1}),addEventListener("keydown",d=>{if(d.altKey||d.ctrlKey||d.metaKey)return;let O=d.key.toLowerCase();O==="h"?(a.classList.toggle("off"),gt=C):O===" "&&d.target.tagName!=="BUTTON"?(d.preventDefault(),Rt(),b=!b):d.target===i&&O.startsWith("arrow")&&(Rt(),j.az+=O==="arrowleft"?8:O==="arrowright"?-8:0,j.el=ai(j.el+(O==="arrowup"?5:O==="arrowdown"?-5:0),-25,70),d.preventDefault())});let Jt=new U,pe=new U,Ee=Object.fromEntries(l("[data-j]").map(d=>[d.dataset.j,{i:d.querySelector("i"),b:d.querySelector("b")}])),Kt=(d,O,V,X)=>d+(O-d)*(1-Math.exp(-V*X)),ce=0,D=d=>{C+=d,vt.on?me():C-gt>m4&&dt();let O=b?0:d;v=vt.slide?v:Kt(v,P,7,d);let V=H[H.length-1];for(let et of H){let st=et.id==="stand"?s.length("idle"):s.length(et.id);et.t=(et.t+O*(v>.02?0:1))%st,et.w=et===V?Math.min(1,et.w+d/.8):et.w}V.w>=1&&(H=[V]);let X=[],rt=1;for(let et=H.length-1;et>=0&&rt>.001;et--){let st=H[et],nt=rt*(et===0?1:hp(st.w));X.push([st.id==="stand"?"idle":st.id,st.t,nt]),rt-=nt}let at=V.t*Of,Q=V.id==="fly_boost"?1:V.id==="flight"?Ai(128,156,at)*(1-Ai(278,306,at)):0,Y=V.id==="fly_idle"||V.id==="fly_boost"?1:V.id==="flight"?Ai(30,60,at)*(1-Ai(340,372,at)):0;L=Kt(L,Y,2.6,d),B=Kt(B,Q,3,d),$=Kt($,Y*(.5+.5*Q),5,d),z+=(1.2*L+15*B)*O;let ut=R!=="whole";ut&&(it=[R]),Z=Kt(Z,ut?vt.on||v>.3?.93:.8:0,6,d),o.pose({clips:X,limb:Ai(0,.62,v),armor:.75*Ai(.5,1,v),glow:.9+.1*Math.sin(C*2.2),thrust:$*(1+.08*Math.sin(C*9)),time:C,air:L,speed:B,dist:z,focus:Z>.01?it:null,ghostK:Z});let xt=b4[R],lt=vt.on&&!ut?5*Math.sin((C-I)*.35):vt.on?6*Math.min(1,(C-I)/3.4):0,ot=Ai(0,.62,v),yt;if(xt.bone)s.centre(et=>xt.bone.test(et.bone),Jt),yt={tx:Jt.x,ty:Jt.y-.05*xt.d,tz:Jt.z,az:xt.az+lt,el:xt.el,d:xt.d*(1+.3*ot)};else{s.node.Pelvis.getWorldPosition(Jt),s.node.Chest.getWorldPosition(pe),pe.lerp(Jt,.55);let et=L;yt={tx:0,ty:(.86+.44*ot)*(1-et)+(pe.y-.16)*et,tz:pe.z*et,az:xt.az+lt-60*B,el:xt.el+5*B,d:xt.d+3.1*ot+.7*et+.4*B}}yt.az+=j.az,yt.el=ai(yt.el+j.el,-12,80),yt.d*=j.k,tt||(tt={...yt});let Pt=qt&&Ut.size?14:3.4;for(let et of["tx","ty","tz","el","d","az"])tt[et]=Kt(tt[et],yt[et],et==="az"||et==="el"?Pt:3.6,d);if(o.draw({...tt,sy:-26}),ce++%2===0){for(let[,st]of Uf){let[nt,At]=Sn.limits[st],wt=s.angle(st);Ee[st].i.style.left=`${ai((wt-nt)/(At-nt))*100}%`,Ee[st].b.textContent=`${Math.round(wt)||0}\xB0`}T.value=v*100,T.style.setProperty("--p",`${v*100}%`);let et=vt.on?"Touring. Click to take over":"Play the tour";y.textContent!==et&&(y.textContent=et)}let Vt=!ut&&v>.55&&Z<.2,q=(Xr-o.size.w)/2,pt=(os-o.size.h)/2;for(let et of c)if(et.d.style.opacity=Vt?1:0,Vt){let[st,nt]=o.project(s.centre(wt=>et.test.test(wt.bone),Jt)),At=st+q<Xr/2-30?-1:1;et.d.style.left=`${st+q+At*(58+et.d.offsetWidth/2)}px`,et.d.style.top=`${nt+pt}px`}h.style.opacity=vt.on?1:0,h.style.transform=`translate(${N.x}px,${N.y}px) scale(${C-N.press<.14?.86:1})`;let K=ai((C-N.press)/.5);f.style.opacity=vt.on?(1-K)*.9:0,f.style.left=`${N.x}px`,f.style.top=`${N.y}px`,f.style.transform=`scale(${.4+.9*K})`};bt("whole"),kt("stand"),D(.001),await Ef(o.renderer,o.composer,o.scene,o.camera).catch(()=>{}),D(.001),n.style.opacity=0,setTimeout(()=>n.remove(),450),matchMedia("(prefers-reduced-motion: reduce)").matches&&Rt(),window.PHANTOM={step:D,setView:bt,setMove:kt,setApart:Ht,takeOver:Rt,st:o,get state(){return{T:C,view:R,apart:v,tour:vt.on,moves:H.map(d=>d.id),tier:M}}};let Te=performance.now(),Dt={t:0,n:0,slow:0,age:0},A=d=>{let O=Math.min(.1,Math.max(0,(d-Te)/1e3));Te=d,window.__HOLD||D(O),Dt.age+=O,M<S.length-1&&Dt.age>1&&(Dt.t+=O,Dt.n++,Dt.t>=.7&&(Dt.slow=Dt.t/Dt.n>.026?Dt.slow+1:0,Dt.t=Dt.n=0,Dt.slow>=2&&(M++,E(),Dt.slow=0,Dt.age=0))),requestAnimationFrame(A)};requestAnimationFrame(A)}Bf(vp);
 
 </script>
+<style>
+#credits-box{position:fixed;left:36px;bottom:34px;z-index:50;font:13px/1.5 Inter,sans-serif;color:#3d444d;max-width:300px}
+#credits-box a{color:#0a6a93}#credits summary{cursor:pointer;text-decoration:underline;width:max-content}
+#credits pre{position:fixed;inset:24px;margin:0;padding:24px;overflow:auto;background:#fff;color:#15181c;border-radius:8px;box-shadow:0 10px 50px #0006;white-space:pre-wrap;font:13px/1.5 'JetBrains Mono',monospace}
+#credits[open] summary{position:fixed;top:36px;right:52px;z-index:51;background:#15181c;color:#fff;padding:6px 14px;border-radius:6px;text-decoration:none;font-size:0}#credits[open] summary:after{content:'Close';font-size:14px}
+@media(max-width:900px){#credits-box{left:12px;bottom:auto;top:10px;font-size:12px}}
+</style>
+<details id="credits"><summary>Licenses</summary><pre>===== claude-motion =====
+MIT License
+
+Copyright (c) 2026 whaleyxbt
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+===== inter =====
+Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter) Inter-Italic[opsz,wght].ttf: Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION &amp; CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+===== jetbrains-mono =====
+Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono) JetBrainsMono-Italic[wght].ttf: Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION &amp; CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+===== teardown =====
+MIT License
+
+Copyright (c) 2026 elvarofficial
+Copyright (c) 2026 whaleyxbt
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+===== three-js =====
+The MIT License
+
+Copyright © 2010-2026 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.</pre></details>
+<script>{const d=document.getElementById('credits'),p=document.createElement('div');p.innerHTML=`Made with <a href="https://github.com/elvarofficial/teardown" target="_blank" rel="noopener">Teardown</a> by elvarofficial and whaleyxbt, and <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a>`;
+const w=document.createElement('div');w.id='credits-box';d.before(w);w.append(p,d);for(const e of ['pointerdown','pointerup','click','wheel','keydown'])w.addEventListener(e,v=>v.stopPropagation())}</script>
 </body>
 </html>
